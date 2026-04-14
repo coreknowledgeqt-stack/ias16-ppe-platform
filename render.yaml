@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ias16-ppe-backend
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && node index.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: PORT
+        value: 3001
